@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f5);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      width: 480px;
+      padding: 45px;
+      border-radius: 26px;
+      text-align: center;
+      box-shadow: 0 22px 45px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 18px;
+    }
+
+    img {
+      width: 270px;
+      border-radius: 18px;
+      margin: 18px 0;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    button:active {
+      transform: scale(0.92);
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #ff85a1);
+      color: white;
+      font-size: 24px;
+      padding: 20px 46px;
+      box-shadow: 0 10px 25px rgba(255,77,109,0.5);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      background: linear-gradient(135deg, #f1f1f1, #dcdcdc);
+      font-size: 18px;
+      padding: 16px 34px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    #noBtn:hover {
+      transform: scale(0.95);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- MAIN CARD -->
+<div class="card" id="mainCard">
+
+  <h2>Will you be my Valentine? 💘</h2>
+  <div class="hint">Tap a button 👇</div>
+
+  <!-- IMAGE SHOWN IMMEDIATELY ON PAGE LOAD -->
+  <!-- Replace with your first image -->
+  <img id="reactionImage"
+       src="C:\Users\User\OneDrive\Pictures\Camera Roll\WhatsApp Image 2026-02-03 at 10.43.37 AM.jpeg"
+       alt="Reaction Image">
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😢</button>
+  </div>
+
+</div>
+
+<!-- SUCCESS CARD -->
+<div class="card hidden" id="successCard">
+
+  <!-- FINAL CONGRATULATIONS IMAGE -->
+  <img src="C:\Users\User\OneDrive\Pictures\Camera Roll\darl project.jpeg">
+
+  <h2>CONGRATULATIONS 🎉💖</h2>
+  <p style="font-size:19px;">
+    Guess we’re officially us now 😌❤️
+  </p>
+
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const mainCard = document.getElementById("mainCard");
+  const successCard = document.getElementById("successCard");
+
+  let yesSize = 24;
+  let noSize = 18;
+  let clicks = 0;
+
+  const noTexts = [
+    "NO 😢",
+    "wait 😭",
+    "pls 🥺",
+    "don’t 😞",
+    "this hurts 💔",
+    "okay stop 😭"
+  ];
+
+  noBtn.addEventListener("click", () => {
+    clicks++;
+
+    // YES grows aggressively
+    yesSize += 18;
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (24 + yesSize / 1.6) + "px";
+
+    // NO weakens
+    if (noSize > 10) {
+      noSize -= 2;
+      noBtn.style.fontSize = noSize + "px";
+    }
+
+    noBtn.textContent = noTexts[Math.min(clicks, noTexts.length - 1)];
+
+    // Eventually NO disappears
+    if (clicks > 6) {
+      noBtn.style.display = "none";
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    mainCard.classList.add("hidden");
+    successCard.classList.remove("hidden");
+  });
+</script>
+
+</body>
+</html>
